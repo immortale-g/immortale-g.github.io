@@ -39,9 +39,11 @@ jobs:
             exit 1
           fi
 
+      # A release event would check out the release tag (detached HEAD); the PR goes against main.
       - uses: actions/checkout@v5
         with:
           path: site
+          ref: main
           token: ${{ secrets.SCREENSHOTS_TOKEN }}
 
       - uses: actions/checkout@v5
@@ -92,6 +94,7 @@ jobs:
         with:
           path: site
           token: ${{ secrets.SCREENSHOTS_TOKEN }}
+          base: main
           branch: screenshots/update
           delete-branch: true
           add-paths: img/
